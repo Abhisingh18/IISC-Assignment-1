@@ -10,6 +10,13 @@ best = np.load("best_model.npy")   # make sure this file is present
 
 
 # -------------------------------
+# HARDCODE YOUR MSE VALUES HERE
+# -------------------------------
+train_mse = 0.005707
+test_mse = 0.008744
+
+
+# -------------------------------
 # FCNN Model Functions
 # -------------------------------
 input_dim = 1
@@ -82,7 +89,6 @@ def predict():
     if data is None or len(data) == 0:
         return jsonify({"error": "No data provided"}), 400
 
-    # data is a list of numbers (time series)
     try:
         series = np.array(data, dtype=float)
     except:
@@ -95,7 +101,9 @@ def predict():
     return jsonify({
         "last": last_val,
         "next": next_val,
-        "future": future_vals
+        "future": future_vals,
+        "train_mse": train_mse,
+        "test_mse": test_mse
     })
 
 

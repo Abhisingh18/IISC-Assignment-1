@@ -35,23 +35,28 @@ document.getElementById("fileInput").addEventListener("change", function () {
             body: JSON.stringify({ data: values })
         })
         .then(res => res.json())
-        .then(res => {
-            if (res.error) {
-                alert("Error from server: " + res.error);
-                return;
-            }
+.then(res => {
+    if (res.error) {
+        alert("Error from server: " + res.error);
+        return;
+    }
 
-            // Update right panel
-            document.getElementById("lastValue").textContent = res.last.toFixed(6);
-            document.getElementById("nextPred").textContent = res.next.toFixed(6);
+    // RIGHT PANEL predictions
+    document.getElementById("lastValue").textContent = res.last.toFixed(6);
+    document.getElementById("nextPred").textContent = res.next.toFixed(6);
 
-            let future = res.future;
-            document.getElementById("futurePreds").textContent =
-                future.map(v => v.toFixed(6)).join("\n");
+    let future = res.future;
+    document.getElementById("futurePreds").textContent =
+        future.map(v => v.toFixed(6)).join("\n");
 
-            // Draw graph
-            drawGraph(future);
-        })
+    // LEFT PANEL MSE — ADD HERE
+    document.getElementById("trainMSE").textContent = res.train_mse.toFixed(6);
+    document.getElementById("testMSE").textContent = res.test_mse.toFixed(6);
+
+    // GRAPH
+    drawGraph(future);
+})
+
         .catch(err => {
             console.error(err);
             alert("Error calling backend");
